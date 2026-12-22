@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  password  String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  datasets  Dataset[]
+}
+
+model Dataset {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  columns     Column[]
+  rows        Row[]
+  agentLogs   AgentLog[]
+}
+
+model Column {
+  id        String     @id @default(cuid())
+  name      String
+  type      ColumnType @default(TEXT)
+  required  Boolean    @default(false)
+  order     Int
+
+  datasetId String
+  dataset   Dataset    @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+}
+
+model Row {
+  id        String   @id @default(cuid())
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  datasetId String
+  dataset   Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+}
+
+model AgentLog {
+  id        String   @id @default(cuid())
+  command   String
+  result    String
+  rowsAdded Int      @default(0)
+  createdAt DateTime @default(now())
+
+  datasetId String
+  dataset   Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+}
+
+enum ColumnType {
+  TEXT
+  NUMBER
+  EMAIL
+  DATE
+  BOOLEAN
+}

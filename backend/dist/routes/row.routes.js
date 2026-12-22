@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const row_controller_1 = require("../controllers/row.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)({ mergeParams: true });
+router.use(auth_middleware_1.authenticate);
+router.post('/', row_controller_1.addRow);
+router.post('/bulk', row_controller_1.bulkAddRows);
+router.put('/:rowId', row_controller_1.updateRow);
+router.delete('/:rowId', row_controller_1.deleteRow);
+exports.default = router;

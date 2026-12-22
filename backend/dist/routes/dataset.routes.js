@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const dataset_controller_1 = require("../controllers/dataset.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/', dataset_controller_1.getAllDatasets);
+router.post('/', dataset_controller_1.createDataset);
+router.get('/:id', dataset_controller_1.getDatasetById);
+router.put('/:id', dataset_controller_1.updateDataset);
+router.delete('/:id', dataset_controller_1.deleteDataset);
+router.post('/:id/columns', dataset_controller_1.addColumn);
+router.delete('/:id/columns/:columnId', dataset_controller_1.deleteColumn);
+exports.default = router;
